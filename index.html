@@ -204,6 +204,16 @@ footer a:hover { color:white; }
   text-align:center; font-size:12px; color:#888;
 }
 
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.shopname{font-family:'Playfair Display',serif;font-weight:700;font-size:23px;line-height:1.15;color:var(--dark)}
+.shopname:empty{display:none}
+@media(max-width:800px){.shopname{font-size:16px}}
+.abox{border:1px solid #e3e3e3;border-radius:6px;margin:12px 0;overflow:hidden}
+.ahead{display:flex;align-items:center;gap:10px;background:var(--cream);padding:10px 14px}
+.ahead b{flex:1}
+.ahead button{margin:0;padding:8px 18px}
+.abody{padding:6px 14px 14px}
+.addbox{background:#faf7f2;border:1px dashed #cdbf9f;padding:12px;margin-top:14px;border-radius:4px}
 /* Floating WhatsApp (raised so it clears the Netlify badge) */
 .float-whatsapp{position:fixed;bottom:90px;right:20px;z-index:500;background:#25d366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px #0004}
 .float-whatsapp svg{width:32px;height:32px;fill:#fff}
@@ -293,9 +303,9 @@ footer a:hover { color:white; }
 
 <header>
 <nav class="nav container">
-  <a href="#home"><img id="siteLogo" class="logo"
+  <a href="#home" class="brand"><img id="siteLogo" class="logo"
     src="https://placehold.co/400x160/ffffff/b51220?text=HOMESTYLE+CURTAINS"
-    alt="Homestyle Curtains Logo"></a>
+    alt="Homestyle Curtains Logo"><span id="shopName" class="shopname">Homestyle Curtains</span></a>
   <button class="menu-toggle" onclick="toggleMenu()">☰</button>
   <div class="navlinks" id="navlinks">
     <a href="#home" onclick="toggleMenu()">HOME</a>
@@ -517,6 +527,9 @@ footer a:hover { color:white; }
     <h3>Website Logo</h3>
     <input type="file" id="logoUpload" accept="image/*">
     <button onclick="uploadLogo()">UPLOAD LOGO</button>
+    <label>Shop name (shown next to the logo)</label>
+    <input id="editShopName" placeholder="Shop name">
+    <button onclick="saveShopName()">SAVE SHOP NAME</button>
   </div>
 
   <div class="admin-section">
@@ -533,19 +546,8 @@ footer a:hover { color:white; }
   </div>
 
   <div class="admin-section">
-    <h3>Upload Photos</h3>
-    <label>Select Category</label>
-    <select id="uploadCategory" onchange="renderCounts()"></select>
-    <div class="chips" id="catCounts"></div>
-    <label>Select Photos (each category holds up to 10)</label>
-    <input type="file" id="galleryUpload" accept="image/*" multiple onchange="previewFiles()">
-    <div id="previewRows"></div>
-    <button onclick="uploadPhotos()">UPLOAD PHOTOS</button>
-    <p id="uploadStatus" class="admin-status"></p>
-  </div>
-
-  <div class="admin-section">
-    <h3>Manage Photos &amp; Names</h3>
+    <h3>Photos by Category</h3>
+    <p style="font-size:13px;color:#777">Press EDIT on a category to add, rename, reorder or delete its photos (up to 10). The first photo is the cover.</p>
     <div id="manageGallery"></div>
   </div>
 
@@ -638,6 +640,7 @@ function applyHome(k,url){
   if(k==="cta_img")r.setProperty("--cta-img",`url("${url}")`);
   if(k==="about_img")$("aboutImg").src=url;
   if(k==="logo_url")$("siteLogo").src=url;
+  if(k==="shop_name"){$("shopName").textContent=url;if(url)document.title=url+" | Premium Curtains & Blinds"}
 }
 async function uploadHome(key,inputId){
   const f=$(inputId).files[0];if(!f)return alert("Please select a photo.");
@@ -672,7 +675,7 @@ async function loginAdmin(){
 }
 function openPanel(){
   $("adminPanel").style.display="block";
-  $("uploadCategory").innerHTML=CATS.map(c=>`<option>${esc(c.name)}</option>`).join("");
+  $("editShopName").value=$("shopName").textContent;
   $("editHero").value=document.querySelector(".hero h1").textContent;
   $("editHeroDesc").value=document.querySelector(".hero-content p").textContent;
   $("editAbout").value=document.querySelector(".about-text h2").textContent;
@@ -680,44 +683,43 @@ function openPanel(){
   loadGallery();
 }
 async function logoutAdmin(){await sb.auth.signOut();closeAdmin()}
-function renderCounts(){
-  $("catCounts").innerHTML=CATS.map(c=>{const n=inCat(c.name);return `<span class="chip ${n>=MAX?"full":""}">${esc(c.name)}: ${n}/${MAX}</span>`}).join("");
-}
-function previewFiles(){
-  const fs=[...$("galleryUpload").files];
-  $("previewRows").innerHTML=fs.map((f,i)=>`<div class="prow"><img src="${URL.createObjectURL(f)}" alt=""><input class="pname" placeholder="Name for photo ${i+1} (optional)"></div>`).join("");
-}
 function shrink(file,max=1600){return new Promise(res=>{
   const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
     c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
     c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},"image/jpeg",.85)};
   img.onerror=()=>res(file);img.src=u})}
-async function uploadPhotos(){
-  let warn="";const files=[...$("galleryUpload").files],cat=$("uploadCategory").value,st=$("uploadStatus");
-  const names=[...document.querySelectorAll(".pname")].map(i=>i.value.trim());
-  st.style.color="green";
+let openCat=null,stat={cat:"",msg:"",color:"green"};
+function setStat(cat,msg,color){stat={cat,msg,color:color||"green"};const e=document.getElementById("st_"+CATS.findIndex(c=>c.name===cat));if(e){e.textContent=msg;e.style.color=stat.color}}
+function toggleCat(ci){const n=CATS[ci].name;openCat=openCat===n?null:n;stat={cat:"",msg:"",color:"green"};renderManage()}
+function previewFiles(ci){
+  const fs=[...$("up_"+ci).files];
+  $("pv_"+ci).innerHTML=fs.map((f,i)=>`<div class="prow"><img src="${URL.createObjectURL(f)}" alt=""><input class="pname" placeholder="Name for photo ${i+1} (optional)"></div>`).join("");
+}
+async function uploadPhotos(ci){
+  const cat=CATS[ci].name;let warn="";
+  const files=[...$("up_"+ci).files];
+  const names=[...$("pv_"+ci).querySelectorAll(".pname")].map(i=>i.value.trim());
   if(!files.length)return alert("Please select photos.");
-  const room=MAX-inCat(cat);
-  if(files.length>room){st.style.color="#b51220";st.textContent=room>0?`${cat} has room for only ${room} more photo(s). Remove some or select fewer.`:`${cat} already has ${MAX} photos. Delete one to add more.`;return}
+  const room=MAX-inCat(cat),base=inCat(cat);
+  if(files.length>room)return setStat(cat,room>0?`Only ${room} more photo(s) fit in ${cat}. Select fewer or delete some.`:`${cat} already has ${MAX} photos. Delete one to add more.`,"#b51220");
   for(let i=0;i<files.length;i++){
-    st.textContent=`Uploading ${i+1} of ${files.length}...`;
+    setStat(cat,`Uploading ${i+1} of ${files.length}...`);
     const blob=await shrink(files[i]),path=`gallery/${Date.now()}_${i}.jpg`;
     const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg"});
-    if(error){st.style.color="#b51220";st.textContent="Upload failed: "+explain(error);return}
-    const {data}=sb.storage.from(BUCKET).getPublicUrl(path);
-    const url=data.publicUrl;
-    let {error:e2}=await sb.from("gallery").insert({category:cat,image_url:url,storage_path:path,title:names[i]||null,sort_order:inCat(cat)+i});
+    if(error)return setStat(cat,"Upload failed: "+explain(error),"#b51220");
+    const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    let {error:e2}=await sb.from("gallery").insert({category:cat,image_url:url,storage_path:path,title:names[i]||null,sort_order:base+i});
     if(e2&&/column/i.test(e2.message)){
       ({error:e2}=await sb.from("gallery").insert({category:cat,image_url:url,storage_path:path}));
       if(!e2)warn="Saved, but names/order need the SQL setup script.";
     }
-    if(e2){st.style.color="#b51220";st.textContent="Database error: "+explain(e2);return}
+    if(e2)return setStat(cat,"Database error: "+explain(e2),"#b51220");
   }
-  $("galleryUpload").value="";$("previewRows").innerHTML="";
+  setStat(cat,warn||"Photos added!",warn?"#b36b00":"green");
   await loadGallery();
-  if(!inCat(cat)){st.style.color="#b51220";st.textContent="Uploaded, but photos cannot be read back. Run the SQL setup script (public read permission)."}
-  else{st.style.color=warn?"#b36b00":"green";st.textContent=warn||"Photos uploaded!"}
+  if(inCat(cat)<=base)setStat(cat,"Uploaded, but photos cannot be read back. Run the SQL setup script (public read permission).","#b51220");
+  renderManage();
 }
 async function fetchGallery(){
   let {data,error}=await sb.from("gallery").select("*").order("created_at",{ascending:false});
@@ -727,20 +729,29 @@ async function fetchGallery(){
   else if(real||$("adminPanel").style.display==="block"){photos=[];}
   return true;
 }
-async function loadGallery(){await fetchGallery();renderCategories();renderGallery();renderCounts();renderManage()}
+async function loadGallery(){await fetchGallery();renderCategories();renderGallery();renderManage()}
 function renderManage(){
-  const r=real_();
   if(fetchErr){$("manageGallery").innerHTML=`<p style="color:#b51220">Could not load photos: ${esc(fetchErr)}</p>`;return}
-  $("manageGallery").innerHTML=r.length?CATS.map(c=>{
-    const l=r.filter(p=>p.category===c.name);if(!l.length)return"";
-    return `<div class="admin-cat">${esc(c.name)} (${l.length}/${MAX}) &nbsp;&middot;&nbsp; 1st photo = cover, shown first</div>`+l.map((p,i)=>`
-     <div class="arow"><b>${i+1}</b><img src="${esc(p.url)}" alt="">
-      <input id="t_${p.id}" value="${esc(p.title)}" placeholder="Photo name">
-      ${i===0?'<span class="badge">COVER</span>':`<button class="mv" onclick="makeCover('${p.id}')">SET COVER</button>`}
-      <button class="mv" onclick="movePhoto('${p.id}',-1)" ${i===0?"disabled":""}>&#9650;</button>
-      <button class="mv" onclick="movePhoto('${p.id}',1)" ${i===l.length-1?"disabled":""}>&#9660;</button>
-      <button onclick="saveTitle('${p.id}')">SAVE</button>
-      <button class="ghost" onclick="deletePhoto('${p.id}')">DELETE</button></div>`).join("")}).join(""):"<p>No photos uploaded yet.</p>";
+  $("manageGallery").innerHTML=CATS.map((c,ci)=>{
+    const l=real_().filter(p=>p.category===c.name),open=openCat===c.name,full=l.length>=MAX;
+    let body="";
+    if(open){
+      body=`<div class="abody">`+(l.length?`<p style="font-size:12px;color:#888;margin:8px 0">1st photo = cover, shown first.</p>`+l.map((p,i)=>`
+       <div class="arow"><b>${i+1}</b><img src="${esc(p.url)}" alt="">
+        <input id="t_${p.id}" value="${esc(p.title)}" placeholder="Photo name">
+        ${i===0?'<span class="badge">COVER</span>':`<button class="mv" onclick="makeCover('${p.id}')">SET COVER</button>`}
+        <button class="mv" onclick="movePhoto('${p.id}',-1)" ${i===0?"disabled":""}>&#9650;</button>
+        <button class="mv" onclick="movePhoto('${p.id}',1)" ${i===l.length-1?"disabled":""}>&#9660;</button>
+        <button onclick="saveTitle('${p.id}')">SAVE</button>
+        <button class="ghost" onclick="deletePhoto('${p.id}')">DELETE</button></div>`).join(""):`<p style="font-size:13px;color:#888;margin:10px 0">No photos yet in ${esc(c.name)}.</p>`)+
+       (full?`<p class="admin-status" style="color:#b51220">${MAX} photos reached. Delete one to add a new photo.</p>`:
+       `<div class="addbox"><label>Add new photos to ${esc(c.name)} (${MAX-l.length} more allowed)</label>
+        <input type="file" id="up_${ci}" accept="image/*" multiple onchange="previewFiles(${ci})">
+        <div id="pv_${ci}"></div>
+        <button onclick="uploadPhotos(${ci})">ADD PHOTOS</button></div>`)+
+       `<p class="admin-status" id="st_${ci}" style="color:${stat.color}">${stat.cat===c.name?esc(stat.msg):""}</p></div>`;
+    }
+    return `<div class="abox"><div class="ahead"><b>${esc(c.name)}</b><span class="chip ${full?"full":""}">${l.length}/${MAX}</span><button onclick="toggleCat(${ci})">${open?"CLOSE":"EDIT"}</button></div>${body}</div>`}).join("");
 }
 async function persistOrder(l){
   for(let i=0;i<l.length;i++){
@@ -777,6 +788,12 @@ async function deletePhoto(id){
   const {error}=await sb.from("gallery").delete().eq("id",id);
   if(error)return alert(explain(error));
   loadGallery();
+}
+async function saveShopName(){
+  const v=$("editShopName").value.trim();
+  const {error}=await sb.from("site_settings").upsert({key:"shop_name",value:v},{onConflict:"key"});
+  if(error)return alert(explain(error));
+  applyHome("shop_name",v);alert("Shop name saved!");
 }
 async function uploadLogo(){
   const f=$("logoUpload").files[0];if(!f)return alert("Please select a logo.");
