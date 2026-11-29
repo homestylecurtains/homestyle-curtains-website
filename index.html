@@ -63,7 +63,7 @@ header {
 .hero {
   min-height:570px; display:flex; align-items:center;
   background:linear-gradient(90deg,#000b 0%,#0007 50%,transparent 100%),
-  url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=85') center/cover;
+  var(--hero-img, url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=85')) center/cover;
   color:white;
 }
 .hero-content { max-width:650px; padding:80px 0; }
@@ -169,7 +169,7 @@ section { padding:85px 0; }
 .cta {
   text-align:center;
   background:linear-gradient(#171717dd,#171717dd),
-  url('https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1600&q=80') center/cover;
+  var(--cta-img, url('https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1600&q=80')) center/cover;
   color:white;
 }
 .cta h2 {
@@ -216,12 +216,13 @@ footer a:hover { color:white; }
 .gallery-item img{height:280px}
 .gallery-item .gallery-label{position:static;background:none;color:var(--text);padding:14px 16px}
 .gallery-label small{display:block;color:#999;font-weight:500;font-size:11px;margin-top:3px}
-.wa-btn{display:inline-flex;align-items:center;gap:6px;margin:0 16px 16px;padding:9px 14px;background:#25d366;color:#fff;border:0;border-radius:3px;font-size:12px;font-weight:700}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;margin:12px 16px 16px;padding:9px 14px;background:#25d366;color:#fff;border:0;border-radius:3px;font-size:12px;font-weight:700}
 .wa-btn svg{width:16px;height:16px;fill:#fff}
 #lightbox .wa-btn{margin:14px 0 0;padding:12px 20px;font-size:13px}
 .badge{background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px}
 .arow{flex-wrap:wrap}
 .arow .mv{background:#999;padding:9px 11px}
+.cover-name{font-weight:600;font-size:14px;margin-bottom:6px}
 .empty{grid-column:1/-1;text-align:center;color:#999;padding:40px}
 /* Lightbox */
 #lightbox{display:none;position:fixed;inset:0;background:#000d;z-index:9000;align-items:center;justify-content:center;flex-direction:column;padding:20px;cursor:zoom-out}
@@ -324,7 +325,7 @@ footer a:hover { color:white; }
 <section id="about">
 <div class="container about">
   <div class="about-img">
-    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+    <img id="aboutImg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
       alt="Beautiful curtain interior">
   </div>
   <div class="about-text">
@@ -519,6 +520,19 @@ footer a:hover { color:white; }
   </div>
 
   <div class="admin-section">
+    <h3>Homepage Photos</h3>
+    <label>Top banner (big photo at the very top)</label>
+    <input type="file" id="heroImgUp" accept="image/*">
+    <button onclick="uploadHome('hero_img','heroImgUp')">CHANGE BANNER</button>
+    <label>About section photo</label>
+    <input type="file" id="aboutImgUp" accept="image/*">
+    <button onclick="uploadHome('about_img','aboutImgUp')">CHANGE ABOUT PHOTO</button>
+    <label>Quote section background</label>
+    <input type="file" id="ctaImgUp" accept="image/*">
+    <button onclick="uploadHome('cta_img','ctaImgUp')">CHANGE BACKGROUND</button>
+  </div>
+
+  <div class="admin-section">
     <h3>Upload Photos</h3>
     <label>Select Category</label>
     <select id="uploadCategory" onchange="renderCounts()"></select>
@@ -560,6 +574,11 @@ const SUPABASE_ANON_KEY="sb_publishable_yuy4DFiVOEWOmW9M0we1iw__MdnuPuE";
 const MAX=10, BUCKET="curtain-images";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);
+function explain(e){const m=e.message||String(e);
+  if(/row-level security|policy|permission|not authorized|violates/i.test(m))return m+" — Permission problem: run the SQL setup script in Supabase.";
+  if(/column/i.test(m))return m+" — A database column is missing: run the SQL setup script in Supabase.";
+  if(/bucket/i.test(m))return m+" — Storage bucket not found: run the SQL setup script in Supabase.";
+  return m}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
@@ -574,6 +593,7 @@ const CATS=[
 ];
 const demo=CATS.map(c=>({category:c.name,title:"",url:c.img}));
 let photos=[...demo], real=false, filter="All";
+const isCover=p=>p.id&&photos.find(x=>x.category===p.category)===p;
 const catIdx=c=>{const i=CATS.findIndex(x=>x.name===c);return i<0?99:i};
 const sortPhotos=()=>{photos=photos.map((p,i)=>({...p,_i:i})).sort((a,b)=>catIdx(a.category)-catIdx(b.category)||(a.sort_order??9999)-(b.sort_order??9999)||a._i-b._i)};
 const real_=()=>photos.filter(p=>p.id);
@@ -585,6 +605,7 @@ function renderCategories(){
     return `<div class="category-card" onclick="showCat('${c.name}')">
       <img src="${esc(ph?ph.url:c.img)}" alt="${esc(c.name)}" loading="lazy">
       <div class="category-info"><h3>${esc(c.name)}</h3>
+      ${ph&&ph.title?`<div class="cover-name">${esc(ph.title)}</div>`:""}
       ${n?`<div class="count">${n} photo${n>1?"s":""}</div>`:""}
       <p>${esc(c.desc)}</p>
       <a href="#gallery" style="color:var(--red);font-weight:700;font-size:12px">VIEW PHOTOS →</a></div></div>`}).join("");
@@ -598,12 +619,12 @@ function renderGallery(f){
   $("galleryGrid").innerHTML=items.length?items.map((p,i)=>`
    <div class="gallery-item" onclick="openLb(${i})">
     <img src="${esc(p.url)}" alt="${esc(p.title||p.category)}" loading="lazy">
-    <div class="gallery-label">${esc(p.title||p.category)}${p.title?`<small>${esc(p.category)}</small>`:""}</div>
+    ${isCover(p)&&p.title?`<div class="gallery-label">${esc(p.title)}<small>${esc(p.category)}</small></div>`:""}
     <button class="wa-btn" onclick="askWa(event,${i})"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.18c-.25.7-1.43 1.34-1.97 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.25.58.84 2.01.91 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.18 1.4z"/></svg>Enquire on WhatsApp</button></div>`).join(""):'<p class="empty">No photos in this category yet.</p>';
   const fs=["All",...new Set(photos.map(p=>p.category))];
   $("filterButtons").innerHTML=fs.map(x=>`<button class="filter-btn ${x===filter?"active":""}" onclick="renderGallery('${x}')">${esc(x)}</button>`).join("");
 }
-let currentItems=[],lbIdx=0;
+let fetchErr="",currentItems=[],lbIdx=0;
 function openLb(i){const p=currentItems[i];lbIdx=i;$("lbImg").src=p.url;$("lbCap").textContent=p.title||p.category;$("lightbox").classList.add("open")}
 function askWa(e,i){
   e.stopPropagation();const p=currentItems[i];if(!p)return;
@@ -611,6 +632,23 @@ function askWa(e,i){
   window.open("https://wa.me/919048716264?text="+encodeURIComponent(t),"_blank");
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("open")});
+function applyHome(k,url){
+  const r=document.documentElement.style;
+  if(k==="hero_img")r.setProperty("--hero-img",`url("${url}")`);
+  if(k==="cta_img")r.setProperty("--cta-img",`url("${url}")`);
+  if(k==="about_img")$("aboutImg").src=url;
+  if(k==="logo_url")$("siteLogo").src=url;
+}
+async function uploadHome(key,inputId){
+  const f=$(inputId).files[0];if(!f)return alert("Please select a photo.");
+  const blob=await shrink(f,2000),path=`home/${key}_${Date.now()}.jpg`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg"});
+  if(error)return alert(explain(error));
+  const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  const {error:e2}=await sb.from("site_settings").upsert({key,value:url},{onConflict:"key"});
+  if(e2)return alert(explain(e2));
+  applyHome(key,url);alert("Photo changed!");
+}
 function toggleMenu(){$("navlinks").classList.toggle("open")}
 function sendQuote(e){
   e.preventDefault();
@@ -649,14 +687,14 @@ function previewFiles(){
   const fs=[...$("galleryUpload").files];
   $("previewRows").innerHTML=fs.map((f,i)=>`<div class="prow"><img src="${URL.createObjectURL(f)}" alt=""><input class="pname" placeholder="Name for photo ${i+1} (optional)"></div>`).join("");
 }
-function shrink(file){return new Promise(res=>{
+function shrink(file,max=1600){return new Promise(res=>{
   const img=new Image(),u=URL.createObjectURL(file);
-  img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
     c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
     c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},"image/jpeg",.85)};
   img.onerror=()=>res(file);img.src=u})}
 async function uploadPhotos(){
-  const files=[...$("galleryUpload").files],cat=$("uploadCategory").value,st=$("uploadStatus");
+  let warn="";const files=[...$("galleryUpload").files],cat=$("uploadCategory").value,st=$("uploadStatus");
   const names=[...document.querySelectorAll(".pname")].map(i=>i.value.trim());
   st.style.color="green";
   if(!files.length)return alert("Please select photos.");
@@ -666,16 +704,25 @@ async function uploadPhotos(){
     st.textContent=`Uploading ${i+1} of ${files.length}...`;
     const blob=await shrink(files[i]),path=`gallery/${Date.now()}_${i}.jpg`;
     const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg"});
-    if(error){st.style.color="#b51220";st.textContent="Upload failed: "+error.message;return}
+    if(error){st.style.color="#b51220";st.textContent="Upload failed: "+explain(error);return}
     const {data}=sb.storage.from(BUCKET).getPublicUrl(path);
-    const {error:e2}=await sb.from("gallery").insert({category:cat,image_url:data.publicUrl,storage_path:path,title:names[i]||null,sort_order:inCat(cat)});
-    if(e2){st.style.color="#b51220";st.textContent="Database error: "+e2.message+" (run the SQL step for the title column)";return}
+    const url=data.publicUrl;
+    let {error:e2}=await sb.from("gallery").insert({category:cat,image_url:url,storage_path:path,title:names[i]||null,sort_order:inCat(cat)+i});
+    if(e2&&/column/i.test(e2.message)){
+      ({error:e2}=await sb.from("gallery").insert({category:cat,image_url:url,storage_path:path}));
+      if(!e2)warn="Saved, but names/order need the SQL setup script.";
+    }
+    if(e2){st.style.color="#b51220";st.textContent="Database error: "+explain(e2);return}
   }
-  st.textContent="Photos uploaded!";$("galleryUpload").value="";$("previewRows").innerHTML="";loadGallery();
+  $("galleryUpload").value="";$("previewRows").innerHTML="";
+  await loadGallery();
+  if(!inCat(cat)){st.style.color="#b51220";st.textContent="Uploaded, but photos cannot be read back. Run the SQL setup script (public read permission)."}
+  else{st.style.color=warn?"#b36b00":"green";st.textContent=warn||"Photos uploaded!"}
 }
 async function fetchGallery(){
-  const {data,error}=await sb.from("gallery").select("*").order("created_at",{ascending:false});
-  if(error){console.error(error);return false}
+  let {data,error}=await sb.from("gallery").select("*").order("created_at",{ascending:false});
+  if(error&&/created_at/.test(error.message))({data,error}=await sb.from("gallery").select("*"));
+  if(error){console.error(error);fetchErr=explain(error);return false}fetchErr="";
   if(data&&data.length){photos=data.map(p=>({id:p.id,category:p.category,title:p.title||"",url:p.image_url,storage_path:p.storage_path,sort_order:p.sort_order}));real=true;sortPhotos()}
   else if(real||$("adminPanel").style.display==="block"){photos=[];}
   return true;
@@ -683,6 +730,7 @@ async function fetchGallery(){
 async function loadGallery(){await fetchGallery();renderCategories();renderGallery();renderCounts();renderManage()}
 function renderManage(){
   const r=real_();
+  if(fetchErr){$("manageGallery").innerHTML=`<p style="color:#b51220">Could not load photos: ${esc(fetchErr)}</p>`;return}
   $("manageGallery").innerHTML=r.length?CATS.map(c=>{
     const l=r.filter(p=>p.category===c.name);if(!l.length)return"";
     return `<div class="admin-cat">${esc(c.name)} (${l.length}/${MAX}) &nbsp;&middot;&nbsp; 1st photo = cover, shown first</div>`+l.map((p,i)=>`
@@ -718,7 +766,7 @@ async function makeCover(id){
 }
 async function saveTitle(id){
   const {error}=await sb.from("gallery").update({title:$("t_"+id).value.trim()||null}).eq("id",id);
-  if(error)return alert(error.message);
+  if(error)return alert(explain(error));
   const p=photos.find(x=>String(x.id)===String(id));if(p)p.title=$("t_"+id).value.trim();
   renderGallery();alert("Name saved");
 }
@@ -727,31 +775,31 @@ async function deletePhoto(id){
   const p=photos.find(x=>String(x.id)===String(id));if(!p)return;
   if(p.storage_path)await sb.storage.from(BUCKET).remove([p.storage_path]);
   const {error}=await sb.from("gallery").delete().eq("id",id);
-  if(error)return alert(error.message);
+  if(error)return alert(explain(error));
   loadGallery();
 }
 async function uploadLogo(){
   const f=$("logoUpload").files[0];if(!f)return alert("Please select a logo.");
   const path="logo/"+Date.now()+".png";
   const {error}=await sb.storage.from(BUCKET).upload(path,f,{upsert:true});
-  if(error)return alert(error.message);
+  if(error)return alert(explain(error));
   const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   const {error:e2}=await sb.from("site_settings").upsert({key:"logo_url",value:url},{onConflict:"key"});
-  if(e2)return alert(e2.message);
+  if(e2)return alert(explain(e2));
   $("siteLogo").src=url;alert("Logo saved!");
 }
 async function saveTexts(){
   const t={hero_title:$("editHero").value,hero_desc:$("editHeroDesc").value,about_title:$("editAbout").value,about_desc:$("editAboutDesc").value};
   for(const [key,value] of Object.entries(t)){
     const {error}=await sb.from("site_settings").upsert({key,value},{onConflict:"key"});
-    if(error)return alert(error.message);
+    if(error)return alert(explain(error));
   }
   alert("Website text saved!");
 }
 async function loadSettings(){
   const {data,error}=await sb.from("site_settings").select("*");if(error||!data)return;
   const m={hero_title:".hero h1",hero_desc:".hero-content p",about_title:".about-text h2",about_desc:".about-text p"};
-  data.forEach(i=>{if(m[i.key])document.querySelector(m[i.key]).textContent=i.value;if(i.key==="logo_url")$("siteLogo").src=i.value});
+  data.forEach(i=>{if(m[i.key])document.querySelector(m[i.key]).textContent=i.value;applyHome(i.key,i.value)});
 }
 renderCategories();renderGallery();
 loadSettings();
