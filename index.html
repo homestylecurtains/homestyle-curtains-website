@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Homestyle Curtains | Premium Curtains & Blinds</title>
+<meta property="og:title" content="Homestyle Curtains, Manjeri">
+<meta property="og:description" content="Premium curtains, blinds and wallpaper in Mullampara, Manjeri.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🪟</text></svg>">
 <meta name="description" content="Homestyle Curtains, Mullampara, Manjeri. Premium curtains, blinds, wallpaper and home interior solutions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -201,38 +204,56 @@ footer a:hover { color:white; }
   text-align:center; font-size:12px; color:#888;
 }
 
-/* Floating buttons */
-.float-whatsapp {
-  position:fixed; bottom:25px; right:25px; z-index:500;
-  background:#25d366; color:white; border-radius:50%;
-  width:58px; height:58px; display:flex; align-items:center;
-  justify-content:center; font-size:28px;
-  box-shadow:0 4px 15px #0003;
-}
-
+/* Floating WhatsApp (raised so it clears the Netlify badge) */
+.float-whatsapp{position:fixed;bottom:90px;right:20px;z-index:500;background:#25d366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px #0004}
+.float-whatsapp svg{width:32px;height:32px;fill:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Categories */
+.category-card{cursor:pointer}
+.category-card .count{font-size:11px;color:var(--red);font-weight:700;margin-bottom:6px}
+/* Gallery cards: name sits under the photo */
+.gallery-item{background:#fff;border:1px solid #eee;cursor:zoom-in}
+.gallery-item img{height:280px}
+.gallery-item .gallery-label{position:static;background:none;color:var(--text);padding:14px 16px}
+.gallery-label small{display:block;color:#999;font-weight:500;font-size:11px;margin-top:3px}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;margin:0 16px 16px;padding:9px 14px;background:#25d366;color:#fff;border:0;border-radius:3px;font-size:12px;font-weight:700}
+.wa-btn svg{width:16px;height:16px;fill:#fff}
+#lightbox .wa-btn{margin:14px 0 0;padding:12px 20px;font-size:13px}
+.badge{background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px}
+.arow{flex-wrap:wrap}
+.arow .mv{background:#999;padding:9px 11px}
+.empty{grid-column:1/-1;text-align:center;color:#999;padding:40px}
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;background:#000d;z-index:9000;align-items:center;justify-content:center;flex-direction:column;padding:20px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-height:80vh;max-width:95vw;object-fit:contain}
+#lightbox p{color:#fff;margin-top:14px;font-weight:600}
+/* Quote form */
+.quote{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:28px auto 0}
+.quote input,.quote select{flex:1 1 200px;padding:14px;border:0;border-radius:3px;font:inherit}
+.quote .btn{margin:0;flex:1 1 100%;cursor:pointer}
 /* Admin */
-#adminLogin,#adminPanel {
-  display:none; position:fixed; inset:0; background:#000b;
-  z-index:9999; overflow-y:auto; padding:20px;
-}
-.admin-box {
-  background:white; max-width:700px; margin:40px auto;
-  padding:30px; border-radius:8px;
-}
-.admin-box h2 { margin-bottom:20px; }
-.admin-box input,.admin-box textarea,.admin-box select {
-  width:100%; padding:12px; margin:8px 0 15px;
-  border:1px solid #ddd; border-radius:4px; font-family:inherit;
-}
-.admin-box label { font-size:13px; font-weight:700; }
-.admin-box button {
-  background:var(--red); color:white; border:0;
-  padding:12px 20px; border-radius:4px; margin:5px;
-}
-.admin-close { float:right; background:#555!important; }
-.admin-section { border-top:1px solid #ddd; padding:20px 0; margin-top:15px; }
-.admin-status { font-size:13px; color:green; margin:10px 0; }
-
+#adminLogin,#adminPanel{display:none;position:fixed;inset:0;background:#000b;z-index:9999;overflow-y:auto;padding:20px}
+.admin-box{background:#fff;max-width:760px;margin:40px auto;padding:30px;border-radius:8px}
+.admin-box h2{margin-bottom:20px}
+.admin-box input,.admin-box textarea,.admin-box select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ddd;border-radius:4px;font-family:inherit}
+.admin-box label{font-size:13px;font-weight:700}
+.admin-box button{background:var(--red);color:#fff;border:0;padding:12px 20px;border-radius:4px;margin:5px}
+.admin-box button.ghost{background:#555}
+.admin-close{float:right;background:#555!important}
+.admin-section{border-top:1px solid #ddd;padding:20px 0;margin-top:15px}
+.admin-status{font-size:13px;color:green;margin:10px 0}
+.admin-cat{background:var(--cream);padding:8px 12px;margin:18px 0 6px;font-weight:700;font-size:13px}
+.arow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.arow img{width:60px;height:60px;object-fit:cover;flex:none}
+.arow input{margin:0;flex:1;min-width:0}
+.arow button{padding:9px 12px;margin:0}
+.prow{display:flex;gap:8px;align-items:center}
+.prow img{width:44px;height:44px;object-fit:cover}
+.prow input{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11px;background:#eee;padding:5px 10px;border-radius:20px}
+.chip.full{background:#fbe0e2;color:var(--red)}
 @media(max-width:800px) {
   .nav { min-height:70px; }
   .logo { width:115px; }
@@ -251,7 +272,7 @@ footer a:hover { color:white; }
   .category-info { padding:15px; }
   .category-info h3 { font-size:19px; }
   .gallery-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
-  .gallery-item img { height:210px; }
+  .gallery-item img { height:200px; }
   .why-grid { grid-template-columns:repeat(2,1fr); gap:35px 15px; }
   .footer-grid { grid-template-columns:1fr; gap:25px; }
   section { padding:60px 0; }
@@ -263,7 +284,6 @@ footer a:hover { color:white; }
 }
 </style>
 </head>
-
 <body>
 
 <div class="topbar">
@@ -282,7 +302,7 @@ footer a:hover { color:white; }
     <a href="#categories" onclick="toggleMenu()">OUR PRODUCTS</a>
     <a href="#gallery" onclick="toggleMenu()">GALLERY</a>
     <a href="#contact" onclick="toggleMenu()">CONTACT</a>
-    <a href="#contact" class="navbtn">GET A QUOTE</a>
+    <a href="#quote" class="navbtn">GET A QUOTE</a>
   </div>
 </nav>
 </header>
@@ -382,12 +402,17 @@ footer a:hover { color:white; }
 </section>
 
 <!-- CTA -->
-<section class="cta">
+<section class="cta" id="quote">
 <div class="container">
   <div class="eyebrow">LET'S MAKE YOUR HOME BEAUTIFUL</div>
   <h2>Find Your Perfect Curtains Today</h2>
   <p>Visit our showroom and discover a world of beautiful designs.</p>
-  <a href="https://wa.me/919048716264" class="btn" target="_blank">CHAT WITH US ON WHATSAPP →</a>
+  <form class="quote" onsubmit="sendQuote(event)">
+    <input id="qName" placeholder="Your name" required>
+    <input id="qPhone" type="tel" placeholder="Phone number" required>
+    <select id="qItem"></select>
+    <button class="btn" type="submit">REQUEST A FREE QUOTE ON WHATSAPP</button>
+  </form>
 </div>
 </section>
 
@@ -463,8 +488,9 @@ footer a:hover { color:white; }
 </div>
 </footer>
 
-<a href="https://wa.me/919048716264" class="float-whatsapp"
-   target="_blank" title="Chat on WhatsApp">☏</a>
+<a href="https://wa.me/919048716264" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.18c-.25.7-1.43 1.34-1.97 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.25.58.84 2.01.91 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.18 1.4z"/></svg></a>
+
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""><p id="lbCap"></p><button class="wa-btn" id="lbWa" onclick="askWa(event,lbIdx)"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.18c-.25.7-1.43 1.34-1.97 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.25.58.84 2.01.91 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.18 1.4z"/></svg>Enquire on WhatsApp</button></div>
 
 <!-- ADMIN LOGIN -->
 <div id="adminLogin">
@@ -493,25 +519,19 @@ footer a:hover { color:white; }
   </div>
 
   <div class="admin-section">
-    <h3>Gallery Photo Upload</h3>
+    <h3>Upload Photos</h3>
     <label>Select Category</label>
-    <select id="uploadCategory">
-      <option value="Curtains">Curtains</option>
-      <option value="Zebra Blinds">Zebra Blinds</option>
-      <option value="Roman Blinds">Roman Blinds</option>
-      <option value="Roller Blinds">Roller Blinds</option>
-      <option value="Wooden Blinds">Wooden Blinds</option>
-      <option value="Wallpaper">Wallpaper</option>
-      <option value="Other">Other</option>
-    </select>
-    <label>Select Photos (up to 10 at a time)</label>
-    <input type="file" id="galleryUpload" accept="image/*" multiple>
+    <select id="uploadCategory" onchange="renderCounts()"></select>
+    <div class="chips" id="catCounts"></div>
+    <label>Select Photos (each category holds up to 10)</label>
+    <input type="file" id="galleryUpload" accept="image/*" multiple onchange="previewFiles()">
+    <div id="previewRows"></div>
     <button onclick="uploadPhotos()">UPLOAD PHOTOS</button>
     <p id="uploadStatus" class="admin-status"></p>
   </div>
 
   <div class="admin-section">
-    <h3>Manage Gallery</h3>
+    <h3>Manage Photos &amp; Names</h3>
     <div id="manageGallery"></div>
   </div>
 
@@ -535,374 +555,207 @@ footer a:hover { color:white; }
 </div>
 
 <script>
-// ===============================================
-// SUPABASE CONFIGURATION
-// Add your Supabase project URL and anon key here.
-// ===============================================
+const SUPABASE_URL="https://eljtcgjytqsqeylplpmj.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_yuy4DFiVOEWOmW9M0we1iw__MdnuPuE";
+const MAX=10, BUCKET="curtain-images";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const U=(id,w=800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-const SUPABASE_URL = "https://eljtcgjytqsqeylplpmj.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_yuy4DFiVOEWOmW9M0we1iw__MdnuPuE";
-
-let supabaseClient = null;
-
-if (
-  SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_")
-) {
-  supabaseClient = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    }
-  );
-}
-
-// ===============================================
-// DEMO PRODUCT CATEGORIES
-// ===============================================
-
-const categories = [
-  {
-    title:"Premium Curtains",
-    desc:"Beautiful fabrics, elegant designs and custom-made curtains.",
-    img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    title:"Zebra Blinds",
-    desc:"Modern day and night blinds for stylish windows.",
-    img:"https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    title:"Roman Blinds",
-    desc:"Elegant folds for a sophisticated interior.",
-    img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    title:"Roller Blinds",
-    desc:"Simple, stylish and functional window coverings.",
-    img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    title:"Wooden Blinds",
-    desc:"Natural warmth and timeless elegance.",
-    img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    title:"Wallpaper",
-    desc:"Beautiful wall designs to transform your space.",
-    img:"https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80"
-  }
+const CATS=[
+ {name:"Curtains",desc:"Beautiful fabrics, elegant designs and custom-made curtains.",img:U("1600210492486-724fe5c67fb0")},
+ {name:"Zebra Blinds",desc:"Modern day and night blinds for stylish windows.",img:U("1513694203232-719a280e022f")},
+ {name:"Roman Blinds",desc:"Elegant folds for a sophisticated interior.",img:U("1616486338812-3dadae4b4ace")},
+ {name:"Roller Blinds",desc:"Simple, stylish and functional window coverings.",img:U("1600607687939-ce8a6c25118c")},
+ {name:"Wooden Blinds",desc:"Natural warmth and timeless elegance.",img:U("1600566753086-00f18fb6b3ea")},
+ {name:"Wallpaper",desc:"Beautiful wall designs to transform your space.",img:U("1618220179428-22790b461013")},
+ {name:"Other",desc:"Cushions, sofa covers and more for your home.",img:U("1615874694520-474822394e73")}
 ];
+const demo=CATS.map(c=>({category:c.name,title:"",url:c.img}));
+let photos=[...demo], real=false, filter="All";
+const catIdx=c=>{const i=CATS.findIndex(x=>x.name===c);return i<0?99:i};
+const sortPhotos=()=>{photos=photos.map((p,i)=>({...p,_i:i})).sort((a,b)=>catIdx(a.category)-catIdx(b.category)||(a.sort_order??9999)-(b.sort_order??9999)||a._i-b._i)};
+const real_=()=>photos.filter(p=>p.id);
+const inCat=c=>real_().filter(p=>p.category===c).length;
 
-const demoPhotos = [
-  {category:"Curtains",url:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"},
-  {category:"Curtains",url:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"},
-  {category:"Zebra Blinds",url:"https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"},
-  {category:"Roman Blinds",url:"https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=800&q=80"},
-  {category:"Roller Blinds",url:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"},
-  {category:"Wooden Blinds",url:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"},
-  {category:"Wallpaper",url:"https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80"},
-  {category:"Other",url:"https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=800&q=80"}
-];
-
-let galleryPhotos = [...demoPhotos];
-
-// ===============================================
-// RENDER WEBSITE
-// ===============================================
-
-function renderCategories() {
-  document.getElementById("categoryGrid").innerHTML =
-    categories.map(c=>`
-    <div class="category-card">
-      <img src="${c.img}" alt="${c.title}" loading="lazy">
-      <div class="category-info">
-        <h3>${c.title}</h3>
-        <p>${c.desc}</p>
-        <a href="#gallery" style="color:var(--red);font-weight:700;font-size:12px">
-          EXPLORE COLLECTION →
-        </a>
-      </div>
-    </div>`).join("");
+function renderCategories(){
+  $("categoryGrid").innerHTML=CATS.filter(c=>c.name!=="Other"||inCat("Other")).map(c=>{
+    const ph=photos.find(p=>p.category===c.name), n=inCat(c.name);
+    return `<div class="category-card" onclick="showCat('${c.name}')">
+      <img src="${esc(ph?ph.url:c.img)}" alt="${esc(c.name)}" loading="lazy">
+      <div class="category-info"><h3>${esc(c.name)}</h3>
+      ${n?`<div class="count">${n} photo${n>1?"s":""}</div>`:""}
+      <p>${esc(c.desc)}</p>
+      <a href="#gallery" style="color:var(--red);font-weight:700;font-size:12px">VIEW PHOTOS →</a></div></div>`}).join("");
+  $("qItem").innerHTML='<option value="">What are you looking for?</option>'+CATS.map(c=>`<option>${esc(c.name)}</option>`).join("");
 }
-
-function renderGallery(filter="All") {
-  let items = filter==="All" ? galleryPhotos :
-    galleryPhotos.filter(p=>p.category===filter);
-
-  document.getElementById("galleryGrid").innerHTML =
-    items.map(p=>`
-    <div class="gallery-item">
-      <img src="${p.url}" alt="${p.category}" loading="lazy">
-      <div class="gallery-label">${p.category}</div>
-    </div>`).join("");
-
-  let filters=["All",...new Set(galleryPhotos.map(p=>p.category))];
-  document.getElementById("filterButtons").innerHTML =
-    filters.map(f=>`
-    <button class="filter-btn ${f===filter?"active":""}"
-    onclick="renderGallery('${f}')">${f}</button>`).join("");
+function showCat(c){renderGallery(c);$("gallery").scrollIntoView({behavior:"smooth"})}
+function renderGallery(f){
+  if(f)filter=f;
+  const items=filter==="All"?photos:photos.filter(p=>p.category===filter);
+  currentItems=items;
+  $("galleryGrid").innerHTML=items.length?items.map((p,i)=>`
+   <div class="gallery-item" onclick="openLb(${i})">
+    <img src="${esc(p.url)}" alt="${esc(p.title||p.category)}" loading="lazy">
+    <div class="gallery-label">${esc(p.title||p.category)}${p.title?`<small>${esc(p.category)}</small>`:""}</div>
+    <button class="wa-btn" onclick="askWa(event,${i})"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.18c-.25.7-1.43 1.34-1.97 1.4-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.25.58.84 2.01.91 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.18 1.4z"/></svg>Enquire on WhatsApp</button></div>`).join(""):'<p class="empty">No photos in this category yet.</p>';
+  const fs=["All",...new Set(photos.map(p=>p.category))];
+  $("filterButtons").innerHTML=fs.map(x=>`<button class="filter-btn ${x===filter?"active":""}" onclick="renderGallery('${x}')">${esc(x)}</button>`).join("");
 }
-
-renderCategories();
-renderGallery();
-document.getElementById("year").textContent=new Date().getFullYear();
-
-function toggleMenu(){
-  document.getElementById("navlinks").classList.toggle("open");
+let currentItems=[],lbIdx=0;
+function openLb(i){const p=currentItems[i];lbIdx=i;$("lbImg").src=p.url;$("lbCap").textContent=p.title||p.category;$("lightbox").classList.add("open")}
+function askWa(e,i){
+  e.stopPropagation();const p=currentItems[i];if(!p)return;
+  const t=`Hello Homestyle Curtains, I am interested in this item: ${p.title||p.category} (${p.category}). Photo: ${p.url} Please share the details and price.`;
+  window.open("https://wa.me/919048716264?text="+encodeURIComponent(t),"_blank");
 }
-
-// ===============================================
-// ADMIN LOGIN
-// ===============================================
-
-// Hidden entry: visit website URL and add #admin
-// Example: yourwebsite.com/#admin
-
-window.addEventListener("hashchange",checkAdminRoute);
-window.addEventListener("load",checkAdminRoute);
-
-function checkAdminRoute(){
-  if(location.hash==="#admin"){
-    document.getElementById("adminLogin").style.display="block";
-  }
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("open")});
+function toggleMenu(){$("navlinks").classList.toggle("open")}
+function sendQuote(e){
+  e.preventDefault();
+  const t=`Hello Homestyle Curtains, I am ${$("qName").value} (${$("qPhone").value}). I am looking for: ${$("qItem").value||"curtains / blinds"}. Please share a quote.`;
+  window.open("https://wa.me/919048716264?text="+encodeURIComponent(t),"_blank");
 }
+$("year").textContent=new Date().getFullYear();
 
-function closeAdmin(){
-  document.getElementById("adminLogin").style.display="none";
-  document.getElementById("adminPanel").style.display="none";
-  history.replaceState(null,"",location.pathname);
+/* ---------- admin ---------- */
+addEventListener("hashchange",checkAdmin);addEventListener("load",checkAdmin);
+async function checkAdmin(){
+  if(location.hash!=="#admin")return;
+  const {data}=await sb.auth.getSession();
+  if(data.session)openPanel();else $("adminLogin").style.display="block";
 }
-
+function closeAdmin(){$("adminLogin").style.display=$("adminPanel").style.display="none";history.replaceState(null,"",location.pathname)}
 async function loginAdmin(){
-  if(!supabaseClient){
-    document.getElementById("loginMessage").textContent=
-    "Supabase setup incomplete. Add project URL and anon key.";
-    return;
-  }
-
-  const email=document.getElementById("adminEmail").value;
-  const password=document.getElementById("adminPassword").value;
-
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error){
-    document.getElementById("loginMessage").textContent=error.message;
-    return;
-  }
-
-  document.getElementById("adminLogin").style.display="none";
-  document.getElementById("adminPanel").style.display="block";
+  const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value,password:$("adminPassword").value});
+  if(error){$("loginMessage").style.color="#b51220";$("loginMessage").textContent=error.message;return}
+  $("adminLogin").style.display="none";openPanel();
+}
+function openPanel(){
+  $("adminPanel").style.display="block";
+  $("uploadCategory").innerHTML=CATS.map(c=>`<option>${esc(c.name)}</option>`).join("");
+  $("editHero").value=document.querySelector(".hero h1").textContent;
+  $("editHeroDesc").value=document.querySelector(".hero-content p").textContent;
+  $("editAbout").value=document.querySelector(".about-text h2").textContent;
+  $("editAboutDesc").value=document.querySelector(".about-text p").textContent;
   loadGallery();
 }
-
-async function logoutAdmin(){
-  if(supabaseClient) await supabaseClient.auth.signOut();
-  closeAdmin();
+async function logoutAdmin(){await sb.auth.signOut();closeAdmin()}
+function renderCounts(){
+  $("catCounts").innerHTML=CATS.map(c=>{const n=inCat(c.name);return `<span class="chip ${n>=MAX?"full":""}">${esc(c.name)}: ${n}/${MAX}</span>`}).join("");
 }
-
-// ===============================================
-// LOGO UPLOAD
-// ===============================================
-
-async function uploadLogo(){
-  if(!supabaseClient) return alert("Supabase not configured.");
-
-  const file=document.getElementById("logoUpload").files[0];
-  if(!file) return alert("Please select a logo.");
-
-  const path="logo/"+Date.now()+"_"+file.name;
-
-  const {error}=await supabaseClient.storage
-    .from("curtain-images").upload(path,file,{upsert:true});
-
-  if(error) return alert(error.message);
-
-  const {data}=supabaseClient.storage
-    .from("curtain-images").getPublicUrl(path);
-
-  document.getElementById("siteLogo").src=data.publicUrl;
-  alert("Logo uploaded successfully!");
+function previewFiles(){
+  const fs=[...$("galleryUpload").files];
+  $("previewRows").innerHTML=fs.map((f,i)=>`<div class="prow"><img src="${URL.createObjectURL(f)}" alt=""><input class="pname" placeholder="Name for photo ${i+1} (optional)"></div>`).join("");
 }
-
-// ===============================================
-// GALLERY UPLOAD
-// ===============================================
-
+function shrink(file){return new Promise(res=>{
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},"image/jpeg",.85)};
+  img.onerror=()=>res(file);img.src=u})}
 async function uploadPhotos(){
-  if(!supabaseClient) return alert("Supabase not configured.");
-
-  const files=[...document.getElementById("galleryUpload").files];
-  const category=document.getElementById("uploadCategory").value;
-
-  if(!files.length) return alert("Please select photos.");
-  if(files.length>10) return alert("Please upload up to 10 photos at a time.");
-
-  const status=document.getElementById("uploadStatus");
-  status.textContent="Uploading photos...";
-
-  for(const file of files){
-    const path="gallery/"+Date.now()+"_"+file.name;
-
-    const {error}=await supabaseClient.storage
-      .from("curtain-images").upload(path,file);
-
-    if(error){
-      status.textContent="Upload failed: "+error.message;
-      return;
-    }
-
-    const {data}=supabaseClient.storage
-      .from("curtain-images").getPublicUrl(path);
-
-    const {error:dbError}=await supabaseClient
-      .from("gallery").insert({
-        category:category,
-        image_url:data.publicUrl,
-        storage_path:path
-      });
-
-    if(dbError){
-      status.textContent="Database error: "+dbError.message;
-      return;
-    }
+  const files=[...$("galleryUpload").files],cat=$("uploadCategory").value,st=$("uploadStatus");
+  const names=[...document.querySelectorAll(".pname")].map(i=>i.value.trim());
+  st.style.color="green";
+  if(!files.length)return alert("Please select photos.");
+  const room=MAX-inCat(cat);
+  if(files.length>room){st.style.color="#b51220";st.textContent=room>0?`${cat} has room for only ${room} more photo(s). Remove some or select fewer.`:`${cat} already has ${MAX} photos. Delete one to add more.`;return}
+  for(let i=0;i<files.length;i++){
+    st.textContent=`Uploading ${i+1} of ${files.length}...`;
+    const blob=await shrink(files[i]),path=`gallery/${Date.now()}_${i}.jpg`;
+    const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg"});
+    if(error){st.style.color="#b51220";st.textContent="Upload failed: "+error.message;return}
+    const {data}=sb.storage.from(BUCKET).getPublicUrl(path);
+    const {error:e2}=await sb.from("gallery").insert({category:cat,image_url:data.publicUrl,storage_path:path,title:names[i]||null,sort_order:inCat(cat)});
+    if(e2){st.style.color="#b51220";st.textContent="Database error: "+e2.message+" (run the SQL step for the title column)";return}
   }
-
-  status.textContent="Photos uploaded successfully!";
-  loadGallery();
+  st.textContent="Photos uploaded!";$("galleryUpload").value="";$("previewRows").innerHTML="";loadGallery();
 }
-
-// ===============================================
-// LOAD & DELETE GALLERY
-// ===============================================
-
-async function loadGallery(){
-  if(!supabaseClient) return;
-
-  const {data,error}=await supabaseClient
-    .from("gallery").select("*").order("created_at",{ascending:false});
-
-  if(error){
-    console.error(error);
-    return;
+async function fetchGallery(){
+  const {data,error}=await sb.from("gallery").select("*").order("created_at",{ascending:false});
+  if(error){console.error(error);return false}
+  if(data&&data.length){photos=data.map(p=>({id:p.id,category:p.category,title:p.title||"",url:p.image_url,storage_path:p.storage_path,sort_order:p.sort_order}));real=true;sortPhotos()}
+  else if(real||$("adminPanel").style.display==="block"){photos=[];}
+  return true;
+}
+async function loadGallery(){await fetchGallery();renderCategories();renderGallery();renderCounts();renderManage()}
+function renderManage(){
+  const r=real_();
+  $("manageGallery").innerHTML=r.length?CATS.map(c=>{
+    const l=r.filter(p=>p.category===c.name);if(!l.length)return"";
+    return `<div class="admin-cat">${esc(c.name)} (${l.length}/${MAX}) &nbsp;&middot;&nbsp; 1st photo = cover, shown first</div>`+l.map((p,i)=>`
+     <div class="arow"><b>${i+1}</b><img src="${esc(p.url)}" alt="">
+      <input id="t_${p.id}" value="${esc(p.title)}" placeholder="Photo name">
+      ${i===0?'<span class="badge">COVER</span>':`<button class="mv" onclick="makeCover('${p.id}')">SET COVER</button>`}
+      <button class="mv" onclick="movePhoto('${p.id}',-1)" ${i===0?"disabled":""}>&#9650;</button>
+      <button class="mv" onclick="movePhoto('${p.id}',1)" ${i===l.length-1?"disabled":""}>&#9660;</button>
+      <button onclick="saveTitle('${p.id}')">SAVE</button>
+      <button class="ghost" onclick="deletePhoto('${p.id}')">DELETE</button></div>`).join("")}).join(""):"<p>No photos uploaded yet.</p>";
+}
+async function persistOrder(l){
+  for(let i=0;i<l.length;i++){
+    if(l[i].sort_order===i)continue;
+    const {error}=await sb.from("gallery").update({sort_order:i}).eq("id",l[i].id);
+    if(error){alert(error.message+" (run the SQL step for sort_order)");return false}
+    l[i].sort_order=i;
   }
-
-  galleryPhotos=data.map(p=>({
-    id:p.id,
-    category:p.category,
-    url:p.image_url,
-    storage_path:p.storage_path
-  }));
-
-  renderGallery();
-  renderManageGallery();
+  return true;
 }
-
-function renderManageGallery(){
-  document.getElementById("manageGallery").innerHTML=
-  galleryPhotos.map(p=>`
-    <div style="display:flex;align-items:center;gap:10px;
-    padding:10px;border-bottom:1px solid #eee">
-      <img src="${p.url}" style="width:60px;height:60px;object-fit:cover">
-      <span style="flex:1;font-size:12px">${p.category}</span>
-      ${p.id?`<button onclick="deletePhoto('${p.id}')">DELETE</button>`:"<span>Demo</span>"}
-    </div>`).join("");
+async function movePhoto(id,d){
+  const p=photos.find(x=>String(x.id)===String(id));if(!p)return;
+  const l=real_().filter(x=>x.category===p.category),i=l.indexOf(p),j=i+d;
+  if(j<0||j>=l.length)return;
+  [l[i],l[j]]=[l[j],l[i]];
+  if(await persistOrder(l))loadGallery();
 }
-
+async function makeCover(id){
+  const p=photos.find(x=>String(x.id)===String(id));if(!p)return;
+  const l=real_().filter(x=>x.category===p.category);
+  l.splice(l.indexOf(p),1);l.unshift(p);
+  if(await persistOrder(l))loadGallery();
+}
+async function saveTitle(id){
+  const {error}=await sb.from("gallery").update({title:$("t_"+id).value.trim()||null}).eq("id",id);
+  if(error)return alert(error.message);
+  const p=photos.find(x=>String(x.id)===String(id));if(p)p.title=$("t_"+id).value.trim();
+  renderGallery();alert("Name saved");
+}
 async function deletePhoto(id){
-  if(!confirm("Delete this photo permanently?")) return;
-
-  const photo=galleryPhotos.find(p=>String(p.id)===String(id));
-  if(!photo) return;
-
-  if(photo.storage_path){
-    await supabaseClient.storage.from("curtain-images")
-      .remove([photo.storage_path]);
-  }
-
-  const {error}=await supabaseClient
-    .from("gallery").delete().eq("id",id);
-
-  if(error) return alert(error.message);
-
+  if(!confirm("Delete this photo permanently?"))return;
+  const p=photos.find(x=>String(x.id)===String(id));if(!p)return;
+  if(p.storage_path)await sb.storage.from(BUCKET).remove([p.storage_path]);
+  const {error}=await sb.from("gallery").delete().eq("id",id);
+  if(error)return alert(error.message);
   loadGallery();
 }
-
-// ===============================================
-// EDIT WEBSITE TEXT
-// ===============================================
-
+async function uploadLogo(){
+  const f=$("logoUpload").files[0];if(!f)return alert("Please select a logo.");
+  const path="logo/"+Date.now()+".png";
+  const {error}=await sb.storage.from(BUCKET).upload(path,f,{upsert:true});
+  if(error)return alert(error.message);
+  const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  const {error:e2}=await sb.from("site_settings").upsert({key:"logo_url",value:url},{onConflict:"key"});
+  if(e2)return alert(e2.message);
+  $("siteLogo").src=url;alert("Logo saved!");
+}
 async function saveTexts(){
-  if(!supabaseClient) return alert("Supabase not configured.");
-
-  const texts={
-    hero_title:document.getElementById("editHero").value,
-    hero_desc:document.getElementById("editHeroDesc").value,
-    about_title:document.getElementById("editAbout").value,
-    about_desc:document.getElementById("editAboutDesc").value
-  };
-
-  for(const [key,value] of Object.entries(texts)){
-    const {error}=await supabaseClient.from("site_settings")
-      .upsert({key,value},{onConflict:"key"});
-
-    if(error) return alert(error.message);
+  const t={hero_title:$("editHero").value,hero_desc:$("editHeroDesc").value,about_title:$("editAbout").value,about_desc:$("editAboutDesc").value};
+  for(const [key,value] of Object.entries(t)){
+    const {error}=await sb.from("site_settings").upsert({key,value},{onConflict:"key"});
+    if(error)return alert(error.message);
   }
-
-  alert("Website content saved successfully!");
+  alert("Website text saved!");
 }
-
-// ===============================================
-// LOAD SAVED CONTENT
-// ===============================================
-
 async function loadSettings(){
-  if(!supabaseClient) return;
-
-  const {data,error}=await supabaseClient
-    .from("site_settings").select("*");
-
-  if(error) return;
-
-  data.forEach(item=>{
-    if(item.key==="hero_title")
-      document.querySelector(".hero h1").textContent=item.value;
-    if(item.key==="hero_desc")
-      document.querySelector(".hero-content p").textContent=item.value;
-    if(item.key==="about_title")
-      document.querySelector(".about-text h2").textContent=item.value;
-    if(item.key==="about_desc")
-      document.querySelector(".about-text p").textContent=item.value;
-  });
+  const {data,error}=await sb.from("site_settings").select("*");if(error||!data)return;
+  const m={hero_title:".hero h1",hero_desc:".hero-content p",about_title:".about-text h2",about_desc:".about-text p"};
+  data.forEach(i=>{if(m[i.key])document.querySelector(m[i.key]).textContent=i.value;if(i.key==="logo_url")$("siteLogo").src=i.value});
 }
-
-// Load public gallery and settings
-async function initializeWebsite(){
-  if(!supabaseClient) return;
-
-  await loadSettings();
-
-  const {data,error}=await supabaseClient
-    .from("gallery").select("*").order("created_at",{ascending:false});
-
-  if(!error && data && data.length){
-    galleryPhotos=data.map(p=>({
-      id:p.id,category:p.category,url:p.image_url,
-      storage_path:p.storage_path
-    }));
-    renderGallery();
-  }
-}
-
-initializeWebsite();
+renderCategories();renderGallery();
+loadSettings();
+fetchGallery().then(()=>{renderCategories();renderGallery()});
 </script>
-
 </body>
 </html>
